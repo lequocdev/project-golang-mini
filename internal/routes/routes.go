@@ -40,7 +40,7 @@ func SetupRoutes(router *gin.Engine, empCtrl *controllers.EmployeeController, de
 
 		user := api.Group("/users")
 		{
-			user.GET("", userCtrl.GetAllUsers)
+			user.GET("/all", userCtrl.GetAllUsers)
 			user.GET("/:id", userCtrl.GetUserByID)
 			user.POST("", userCtrl.CreateUser)
 			user.PUT("/:id", userCtrl.UpdateUser)
