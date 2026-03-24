@@ -43,11 +43,15 @@ func main() {
 	userService := services.NewUserService(userRepo)
 	userCtrl := controllers.NewUserController(userService)
 
+	// 6. Khởi tạo các layer cho Auth
+	authService := services.NewAuthService(userRepo)
+	authCtrl := controllers.NewAuthController(authService)
+
 	// 6. Cấu hình router
 	router := gin.Default()
 
-	// 7. Đăng ký routes
-	routes.SetupRoutes(router, empCtrl, deptCtrl, posCtrl, userCtrl)
+	// 8. Đăng ký routes
+	routes.SetupRoutes(router, empCtrl, deptCtrl, posCtrl, userCtrl, authCtrl)
 
 	// 8. Khởi động server
 	port := os.Getenv("SERVER_PORT")

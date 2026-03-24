@@ -7,7 +7,7 @@ import (
 )
 
 // SetupRoutes đăng ký tất cả routes cho ứng dụng.
-func SetupRoutes(router *gin.Engine, empCtrl *controllers.EmployeeController, deptCtrl *controllers.DepartmentController, posCtrl *controllers.PositionController, userCtrl *controllers.UserController) {
+func SetupRoutes(router *gin.Engine, empCtrl *controllers.EmployeeController, deptCtrl *controllers.DepartmentController, posCtrl *controllers.PositionController, userCtrl *controllers.UserController, authCtrl *controllers.AuthController) {
 	api := router.Group("/api/v1")
 	{
 		// Employee routes
@@ -45,6 +45,12 @@ func SetupRoutes(router *gin.Engine, empCtrl *controllers.EmployeeController, de
 			user.POST("", userCtrl.CreateUser)
 			user.PUT("/:id", userCtrl.UpdateUser)
 			user.DELETE("/:id", userCtrl.DeleteUser)
-		}	
+		}
+
+		// Auth routes
+		auth := api.Group("/auth")
+		{
+			auth.POST("/login", authCtrl.Login)
+		}
 	}
 }
