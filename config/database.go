@@ -30,7 +30,7 @@ func ConnectDatabase() {
 	}
 
 	// AutoMigrate tự động tạo/cập nhật bảng trong database
-	if err := db.AutoMigrate(&models.Department{}, &models.Position{}, &models.Employee{}); err != nil {
+	if err := db.AutoMigrate(&models.Department{}, &models.Position{}, &models.Employee{}, &models.User{}); err != nil {
 		log.Fatal("AutoMigrate thất bại: ", err)
 	}
 
