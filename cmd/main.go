@@ -36,15 +36,20 @@ func main() {
 	// 4. Khởi tạo các layer cho Position
 	posRepo := repositories.NewPositionRepository(config.DB)
 	posService := services.NewPositionService(posRepo)
-	posCtrl := controllers.NewPositionController(posService)
+	posCtrl := controllers.NewPositionController(posService)  
 
-	// 5. Cấu hình router
+	// 5. Khởi tạo các layer cho User
+	userRepo := repositories.NewUserRepository(config.DB)
+	userService := services.NewUserService(userRepo)
+	userCtrl := controllers.NewUserController(userService)
+
+	// 6. Cấu hình router
 	router := gin.Default()
 
-	// 6. Đăng ký routes
-	routes.SetupRoutes(router, empCtrl, deptCtrl, posCtrl)
+	// 7. Đăng ký routes
+	routes.SetupRoutes(router, empCtrl, deptCtrl, posCtrl, userCtrl)
 
-	// 7. Khởi động server
+	// 8. Khởi động server
 	port := os.Getenv("SERVER_PORT")
 	if port == "" {
 		port = "8080"
